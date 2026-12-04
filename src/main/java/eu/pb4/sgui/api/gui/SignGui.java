@@ -60,7 +60,7 @@ public class SignGui implements GuiLike {
      */
     public SignGui(ServerPlayer player)  {
         this.player = player;
-        this.signEntity = new VirtualSignBlockEntity(player.level(), new BlockPos(player.blockPosition().getX(), Mth.clamp(player.blockPosition().getY() + 5, player.level().getMinY(), player.level().getMaxY()), player.blockPosition().getZ()), Blocks.OAK_SIGN.defaultBlockState());
+        this.signEntity = new VirtualSignBlockEntity(player.level(), new BlockPos(player.blockPosition().getX(), Math.clamp(player.blockPosition().getY() + 5, player.level().getMinY(), player.level().getMaxY()), player.blockPosition().getZ()), Blocks.OAK_SIGN.defaultBlockState());
     }
 
     /**

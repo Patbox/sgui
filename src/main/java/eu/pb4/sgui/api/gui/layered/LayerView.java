@@ -94,8 +94,8 @@ public final class LayerView {
     }
 
     public void setSize(int height, int width) {
-        this.height = Mth.clamp(height, 0, this.layer.height);
-        this.width = Mth.clamp(width, 0, this.layer.width);
+        this.height = Math.clamp(height, 0, this.layer.height);
+        this.width = Math.clamp(width, 0, this.layer.width);
         this.redraw();
     }
 
@@ -104,7 +104,7 @@ public final class LayerView {
     }
 
     public void setHeight(int height) {
-        this.height = Mth.clamp(height, 0, this.layer.height);
+        this.height = Math.clamp(height, 0, this.layer.height);
         this.redraw();
     }
 
@@ -113,7 +113,7 @@ public final class LayerView {
     }
 
     public void setWidth(int width) {
-        this.width = Mth.clamp(width, 0, this.layer.width);
+        this.width = Math.clamp(width, 0, this.layer.width);
         this.redraw();
     }
 

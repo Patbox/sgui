@@ -97,7 +97,7 @@ public class SGuiTest implements ModInitializer {
                     .setItem(Items.NETHERITE_AXE).setDamage(150).saveItemStack()
                     .setItem(Items.DIAMOND_AXE).setDamage(150).unbreakable().saveItemStack()
                     .setItem(Items.GOLDEN_AXE).glow().saveItemStack()
-                    .setItem(Items.IRON_AXE).enchant(objectCommandContext.getSource().registryAccess(), Enchantments.AQUA_AFFINITY, 1).hideDefaultTooltip().saveItemStack()
+                    .setItem(Items.IRON_AXE).enchant(objectCommandContext.getSource().holderLookups(), Enchantments.AQUA_AFFINITY, 1).hideDefaultTooltip().saveItemStack()
                     //.setItem(Items.STONE_AXE).noDefaults().saveItemStack()
                     .setItem(Items.WOODEN_AXE).saveItemStack()
                     .setInterval(10).setRandom(true)
@@ -163,11 +163,11 @@ public class SGuiTest implements ModInitializer {
                         ((SimpleGuiElement) gui.getGuiElement(index)).setItemStack(item);
 
                         if (item.getCount() <= player.getEnderChestInventory().getContainerSize()) {
-                            gui.setSlot(4, new Slot(player.getEnderChestInventory(), item.getCount() - 1, 0, 0));
+                            gui.setSlot(4, new Slot(player.getEnderChestInventory(), item.getCount() - 1, 0, 0, Slot.Section.EQUIPMENT));
                         }
                     })
             );
-            gui.setSlot(4, new Slot(player.getEnderChestInventory(), 0, 0, 0));
+            gui.setSlot(4, new Slot(player.getEnderChestInventory(), 0, 0, 0, Slot.Section.EQUIPMENT));
 
             gui.open();
         } catch (Exception e) {
@@ -519,7 +519,7 @@ public class SGuiTest implements ModInitializer {
                         return true;
                     }
 
-                    this.value = Mth.clamp(this.value + slot - this.getSelectedSlot(), 0, 127);
+                    this.value = Math.clamp(this.value + slot - this.getSelectedSlot(), 0, 127);
                     this.setSlot(4, new GuiElementBuilder(Items.POTATO, this.value).setName(Component.literal("VALUE")));
 
                     super.onSelectedSlotChange(slot);
@@ -545,7 +545,7 @@ public class SGuiTest implements ModInitializer {
                     .setItem(Items.NETHERITE_AXE).setDamage(150).saveItemStack()
                     .setItem(Items.DIAMOND_AXE).setDamage(150).unbreakable().saveItemStack()
                     .setItem(Items.GOLDEN_AXE).glow().saveItemStack()
-                    .setItem(Items.IRON_AXE).enchant(objectCommandContext.getSource().registryAccess(), Enchantments.AQUA_AFFINITY, 1).saveItemStack()
+                    .setItem(Items.IRON_AXE).enchant(objectCommandContext.getSource().holderLookups(), Enchantments.AQUA_AFFINITY, 1).saveItemStack()
                     .setItem(Items.STONE_AXE).saveItemStack()
                     .setItem(Items.WOODEN_AXE).saveItemStack()
                     .setInterval(10).setRandom(true)
@@ -602,11 +602,11 @@ public class SGuiTest implements ModInitializer {
                         ((SimpleGuiElement) gui.getGuiElement(index)).setItemStack(item);
 
                         if (item.getCount() <= player.getEnderChestInventory().getContainerSize()) {
-                            gui.setSlot(4, new Slot(player.getEnderChestInventory(), item.getCount() - 1, 0, 0));
+                            gui.setSlot(4, new Slot(player.getEnderChestInventory(), item.getCount() - 1, 0, 0, Slot.Section.EQUIPMENT));
                         }
                     })
             );
-            gui.setSlot(4, new Slot(player.getEnderChestInventory(), 0, 0, 0));
+            gui.setSlot(4, new Slot(player.getEnderChestInventory(), 0, 0, 0, Slot.Section.EQUIPMENT));
 
             gui.open();
         } catch (Exception e) {

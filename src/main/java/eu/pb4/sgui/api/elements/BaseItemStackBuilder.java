@@ -46,8 +46,9 @@ public class BaseItemStackBuilder<Self extends BaseItemStackBuilder<Self>> {
     protected Item item = Items.TRIAL_KEY;
     protected int count = 1;
     protected DataComponentPatch.Builder components = DataComponentPatch.builder();
-    protected boolean hideComponentTooltips;
-    protected boolean noTooltips;
+    protected boolean hideComponentTooltips = false;
+    protected boolean noTooltips = false;
+    protected boolean splitLines = true;
 
     /**
      * Constructs a ItemStackBuilder with the default options
@@ -247,6 +248,16 @@ public class BaseItemStackBuilder<Self extends BaseItemStackBuilder<Self>> {
     }
 
     /**
+     * Sets whatever tooltip lines should be split or not
+     * @return this element builder
+     */
+    public Self splitLines(boolean value) {
+        this.splitLines = value;
+        return (Self) this;
+    }
+
+
+    /**
      * Give the element the specified enchantment.
      *
      * @param enchantment the enchantment to apply
@@ -414,9 +425,9 @@ public class BaseItemStackBuilder<Self extends BaseItemStackBuilder<Self>> {
         var copy = new ItemStack(this.item, this.count);
         copy.applyComponents(this.components.build());
         if (this.noTooltips) {
-            copy.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, ReferenceSortedSets.emptySet()));
+            copy.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, true, ReferenceSortedSets.emptySet()));
         } else if (this.hideComponentTooltips) {
-            var comp = TooltipDisplay.DEFAULT;
+            var comp = this.splitLines ? TooltipDisplay.DEFAULT : new TooltipDisplay(false, false, ReferenceSortedSets.emptySet());
             for (var entry : copy.getComponents()) {
                 if (entry.type() != DataComponents.ITEM_NAME && entry.type() != DataComponents.CUSTOM_NAME && entry.type() != DataComponents.LORE) {
                     comp = comp.withHidden(entry.type(), true);

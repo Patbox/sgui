@@ -25,7 +25,7 @@ public class SnakeGui extends LayeredGui {
     static ItemStack create(BannerPatternLayers component) {
         ItemStack stack = Items.BANNER.gray().getDefaultInstance();
         stack.set(DataComponents.BANNER_PATTERNS, component);
-        stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, ReferenceSortedSets.emptySet()));
+        stack.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, true, ReferenceSortedSets.emptySet()));
         return stack;
     }
 

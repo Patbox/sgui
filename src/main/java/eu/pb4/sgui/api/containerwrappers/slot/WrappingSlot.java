@@ -13,7 +13,7 @@ public class WrappingSlot extends Slot {
     private final SlotBasedGui gui;
 
     public WrappingSlot(SlotBasedGui gui, int index, int x, int y) {
-        super(FakeContainer.INSTANCE, index, x, y);
+        super(FakeContainer.INSTANCE, index, x, y, Section.CONTAINER);
         this.gui = gui;
     }
 

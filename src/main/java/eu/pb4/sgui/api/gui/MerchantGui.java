@@ -45,8 +45,8 @@ public class MerchantGui extends SimpleGui {
         this.merchantInventory = new MerchantContainer(this.merchant);
         this.setTitle(Component.empty());
 
-        this.setSlot(0, new Slot(this.merchantInventory, 0, 0, 0));
-        this.setSlot(1, new Slot(this.merchantInventory, 1, 0, 0));
+        this.setSlot(0, new Slot(this.merchantInventory, 0, 0, 0, Slot.Section.CONTAINER));
+        this.setSlot(1, new Slot(this.merchantInventory, 1, 0, 0, Slot.Section.CONTAINER));
         this.setSlot(2, new VirtualTradeOutputSlot(player, merchant, this.merchantInventory, 2, 0, 0));
     }
 

@@ -156,7 +156,7 @@ public class HotbarGui extends BaseSlotGui {
      * @return true to allow or false for canceling switching
      */
     public boolean onSelectedSlotChange(int slot) {
-        this.selectedSlot = Mth.clamp(slot, 0, 8);
+        this.selectedSlot = Math.clamp(slot, 0, 8);
         return true;
     }
 
@@ -268,7 +268,7 @@ public class HotbarGui extends BaseSlotGui {
      * @param value slot between 0 and 8
      */
     public void setSelectedSlot(int value) {
-        this.selectedSlot = Mth.clamp(value, 0, 8);
+        this.selectedSlot = Math.clamp(value, 0, 8);
         if (this.isOpen()) {
             this.player.connection.send(new ClientboundSetHeldSlotPacket(this.selectedSlot));
         }
